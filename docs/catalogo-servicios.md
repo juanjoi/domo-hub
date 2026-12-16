@@ -8,6 +8,7 @@ Servicios definidos en este repositorio. Cada servicio se añade como una fila m
 | Home Assistant | Casa | Control de la casa ([puesta en marcha](homeassistant.md)) |
 | Mealie | Casa | Recetas, menú semanal y lista de la compra; se publica como «recetas» ([puesta en marcha](mealie.md)) |
 | Quereseres | Casa | Tareas pendientes de casa en tableros kanban |
+| ¡Apunta! | Casa | Lista de la compra de casa, instalable en el móvil y usable sin conexión |
 | 3tero | Casa | Proyectos de impresión 3D: modelos, fotos, materiales, coste e importación desde MakerWorld ([puesta en marcha](3tero.md)) |
 | Immich | Media | Fotos y vídeos de la familia ([puesta en marcha](immich.md)) |
 | Jellyfin | Media | Películas y series |

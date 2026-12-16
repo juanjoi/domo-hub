@@ -1,0 +1,43 @@
+# ¡Apunta!: la lista de la compra de casa. Sin login, como el resto del
+# servidor: se llega desde la red de casa o por Tailscale.
+services:
+  # ¡Apunta! corre con el usuario node (uid 1000): antes de arrancarlo, se
+  # crea su carpeta de datos y se le da si no es suya. Así el stack no necesita
+  # preparar nada a mano en el servidor.
+  apunta-permisos:
+    image: busybox:1.37
+    container_name: apunta-permisos
+    command:
+      - sh
+      - -c
+      - |
+        mkdir -p /datos/data
+        [ "$$(stat -c %u:%g /datos/data)" = 1000:1000 ] || chown -R 1000:1000 /datos/data
+    volumes:
+      - /docker/apunta:/datos
+    network_mode: none
+  apunta:
+    image: ghcr.io/juanjoi/apunta:0.1.0
+    container_name: apunta
+    restart: unless-stopped
+    depends_on:
+      apunta-permisos:
+        condition: service_completed_successfully
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      # Fichero de datos y su copia anterior.
+      - /docker/apunta/data:/data
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.apunta.rule=HostRegexp(`^apunta\.`)
+      - traefik.http.middlewares.apunta-menu.plugin.menu.categoria=Casa
+      - traefik.http.middlewares.apunta-menu.plugin.menu.nombre=¡Apunta!
+      - traefik.http.middlewares.apunta-menu.plugin.menu.icono=apunta.svg
+      - traefik.http.routers.apunta.middlewares=compress@file,apunta-menu
+      - traefik.http.services.apunta.loadbalancer.server.port=3000
+    networks:
+      - proxy
+networks:
+  proxy:
+    external: true

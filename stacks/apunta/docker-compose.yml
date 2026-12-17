@@ -17,7 +17,7 @@ services:
       - /docker/apunta:/datos
     network_mode: none
   apunta:
-    image: ghcr.io/juanjoi/apunta:0.1.0
+    image: ghcr.io/juanjoi/apunta:0.2.0
     container_name: apunta
     restart: unless-stopped
     depends_on:

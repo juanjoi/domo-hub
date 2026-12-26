@@ -17,7 +17,7 @@ services:
       - /docker/quereseres:/datos
     network_mode: none
   quereseres:
-    image: ghcr.io/juanjoi/quereseres:1.1.0
+    image: ghcr.io/juanjoi/quereseres:2.0.0
     container_name: quereseres
     restart: unless-stopped
     depends_on:
@@ -25,10 +25,8 @@ services:
         condition: service_completed_successfully
     environment:
       - TZ=Europe/Madrid
-      # Días que pasan las tareas en la papelera antes de borrarse solas.
-      - NUXT_TRASH_RETENTION_DAYS=30
     volumes:
-      # Fichero de datos, su copia anterior y las copias de cada importación.
+      # Fichero de datos, su copia anterior y las copias de cada importación o migración.
       - /docker/quereseres/data:/data
     labels:
       - traefik.enable=true

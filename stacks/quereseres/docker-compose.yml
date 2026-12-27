@@ -17,7 +17,7 @@ services:
       - /docker/quereseres:/datos
     network_mode: none
   quereseres:
-    image: ghcr.io/juanjoi/quereseres:2.0.0
+    image: ghcr.io/juanjoi/quereseres:2.1.0
     container_name: quereseres
     restart: unless-stopped
     depends_on:

@@ -29,7 +29,7 @@ services:
       - TZ=Europe/Madrid
       # Solo los idiomas que hacen falta, para ocupar menos disco y memoria.
       # Inglés y español son imprescindibles: traduce pasando por el inglés.
-      - LT_LOAD_ONLY=en,es,de,fr,it,zh
+      - LT_LOAD_ONLY=en,es,de,fr,it,pt,zh
     volumes:
       # Modelos de idiomas, descargados en el primer arranque.
       - /docker/translator/modelos:/home/libretranslate/.local

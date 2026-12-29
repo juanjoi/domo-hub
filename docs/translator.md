@@ -7,7 +7,7 @@ El stack `translator` crea la red `translator`. Solo se unen a ella las aplicaci
 ## Primer despliegue
 
 1. Desplegar el stack antes que las aplicaciones que lo usan, porque crea su red.
-2. La primera vez descarga los modelos de idiomas (inglés, español, alemán, francés, italiano y chino) en `/docker/translator/modelos`: un par de GB y varios minutos. Hasta que termina no responde, y las aplicaciones avisan de que no pueden traducir.
+2. La primera vez descarga los modelos de idiomas (inglés, español, alemán, francés, italiano, portugués y chino) en `/docker/translator/modelos`: un par de GB y varios minutos. Hasta que termina no responde, y las aplicaciones avisan de que no pueden traducir.
 
 ## Uso
 
